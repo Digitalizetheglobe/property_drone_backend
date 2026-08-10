@@ -22,6 +22,7 @@ import propertyComparisonRoutes from './routes/propertyComparison.routes.js';
 import savedPropertyRoutes from './routes/savedProperty.routes.js';
 import awardRoutes from './routes/award.routes.js';
 import testimonialRoutes from './routes/testimonial.routes.js';
+import reelRoutes from './routes/reel.routes.js';
 
 import webuserRoutes from './routes/webuser.routes.js';
 import newsRoutes from './routes/news.routes.js';
@@ -77,6 +78,7 @@ app.use('/api/awards', awardRoutes);
 app.use('/api/webusers', webuserRoutes);
 
 app.use('/api/testimonials', testimonialRoutes);
+app.use('/api/reels', reelRoutes);
 app.use('/news', newsRoutes);
 app.use('/api/user-properties', userPropertyRoutes);
 app.use('/api/experts', expertRoutes);
