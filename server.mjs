@@ -31,6 +31,7 @@ import expertRoutes from './routes/expert.routes.js';
 import plotRoutes from './routes/plot.routes.js';
 import commercialPropertyRoutes from './routes/commercialProperty.routes.js';
 import leadSourceRoutes from './routes/leadSource.routes.js';
+import galleryRoutes from './routes/gallery.routes.js';
 
 dotenv.config();
 
@@ -46,6 +47,10 @@ app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
 
 // Static file serving for uploads
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Fallback: older plot uploads were stored in uploads/others but the DB
+// references them as /uploads/properties/* - serve them from there on miss
+app.use('/uploads/properties', express.static(path.join(__dirname, 'uploads/others')));
 
 // Create necessary upload directories if they don't exist
 import fs from 'fs';
@@ -84,6 +89,7 @@ app.use('/api/user-properties', userPropertyRoutes);
 app.use('/api/experts', expertRoutes);
 app.use('/api/plots', plotRoutes);
 app.use('/api/lead-sources', leadSourceRoutes);
+app.use('/api/gallery', galleryRoutes);
 console.log("Commercial Routes loaded:", commercialPropertyRoutes);
 
 app.use((req, res, next) => {
