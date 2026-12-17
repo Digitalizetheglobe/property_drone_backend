@@ -30,6 +30,8 @@ const storage = multer.diskStorage({
       uploadPath = path.join(__dirname, "../uploads/commercial-properties");
     } else if (file.fieldname === "galleryImages") {
       uploadPath = path.join(__dirname, "../uploads/gallery");
+    } else if (file.fieldname === "readyToMoveImages") {
+      uploadPath = path.join(__dirname, "../uploads/ready-to-move-in");
     } else if (file.fieldname === "images") {
       // Plot images - controllers store these under /uploads/properties/
       uploadPath = path.join(__dirname, "../uploads/properties");

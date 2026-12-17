@@ -32,6 +32,7 @@ import plotRoutes from './routes/plot.routes.js';
 import commercialPropertyRoutes from './routes/commercialProperty.routes.js';
 import leadSourceRoutes from './routes/leadSource.routes.js';
 import galleryRoutes from './routes/gallery.routes.js';
+import readyToMovePropertyRoutes from './routes/readyToMoveProperty.routes.js';
 
 dotenv.config();
 
@@ -90,6 +91,7 @@ app.use('/api/experts', expertRoutes);
 app.use('/api/plots', plotRoutes);
 app.use('/api/lead-sources', leadSourceRoutes);
 app.use('/api/gallery', galleryRoutes);
+app.use('/api/ready-to-move-in', readyToMovePropertyRoutes);
 console.log("Commercial Routes loaded:", commercialPropertyRoutes);
 
 app.use((req, res, next) => {

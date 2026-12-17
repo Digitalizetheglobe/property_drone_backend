@@ -19,6 +19,7 @@ import ExpertModel from './expert.model.js';
 import CommercialPropertyModel from './commercialProperty.model.js';
 import LeadSourceModel from "./leadSource.model.js";
 import GalleryModel from "./gallery.model.js";
+import ReadyToMovePropertyModel from "./readyToMoveProperty.model.js";
 
 dotenv.config();
 
@@ -52,6 +53,7 @@ const Plot = PlotModel(sequelize, DataTypes);
 const CommercialProperty = CommercialPropertyModel(sequelize, DataTypes);
 const LeadSource = LeadSourceModel(sequelize, DataTypes);
 const Gallery = GalleryModel(sequelize, DataTypes);
+const ReadyToMoveProperty = ReadyToMovePropertyModel(sequelize, DataTypes);
 
 // Define associations
 // Define associations
@@ -66,4 +68,4 @@ sequelize.sync({ alter: true })
   .then(() => console.log("Database & tables created!"))
   .catch((err) => console.log("Error:", err));
 
-export { sequelize, Contact, Project, Blog, Property, AdminUser, Career, JobApplication, YoutubeVideo, RealEstate, RealEstateBasic, CookieConsent, News, UserProperty, Expert, Plot, CommercialProperty, LeadSource, Gallery };
+export { sequelize, Contact, Project, Blog, Property, AdminUser, Career, JobApplication, YoutubeVideo, RealEstate, RealEstateBasic, CookieConsent, News, UserProperty, Expert, Plot, CommercialProperty, LeadSource, Gallery, ReadyToMoveProperty };
